@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Archivo", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "B612 Mono", "IBM Plex Sans Arabic", ui-monospace, monospace;
+
+  /* The palette, top of the stack to the bottom: night to daylight */
+  --color-night: #021024;
+  --color-deep: #052659;
+  --color-steel: #3f6fa8;
+  --color-haze: #86aedb;
+  --color-ice: #c1e8ff;
+  --color-paper: #eaf6ff;
+
+  /* Status signals, used only for flight and alert states */
+  --color-go: #7ee0b5;
+  --color-signal: #ffc857;
+  --color-alert: #ff8a80;
+
+  /* shadcn semantic names, mapped onto the palette */
+  --color-background: #021024;
+  --color-foreground: #eaf6ff;
+  --color-muted: #052659;
+  --color-muted-foreground: #86aedb;
+  --color-border: rgb(125 160 202 / 0.22);
+  --color-ring: #c1e8ff;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-night);
+    color: var(--color-foreground);
+    scrollbar-color: var(--color-steel) var(--color-night);
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+    -webkit-font-smoothing: antialiased;
+    caret-color: var(--color-ice);
+  }
+  :lang(ar), [dir="rtl"] {
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+  ::selection {
+    background: var(--color-ice);
+    color: var(--color-night);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ice);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  a {
+    text-underline-offset: 0.22em;
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-night); }
+  ::-webkit-scrollbar-thumb { background: var(--color-deep); border: 2px solid var(--color-night); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-steel); }
+}
+
+@utility font-wide {
+  font-stretch: 118%;
+}
+@utility font-narrow {
+  font-stretch: 80%;
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A section that stacks onto the one above it, like the palette's cards */
+@utility stack-band {
+  position: relative;
+  margin-top: -3rem;
+  border-top-left-radius: 3rem;
+  border-top-right-radius: 3rem;
+  box-shadow: 0 -24px 48px -24px rgb(2 16 36 / 0.55);
+}
+
+@keyframes flap {
+  0% { transform: rotateX(90deg); opacity: 0.2; }
+  60% { transform: rotateX(-12deg); opacity: 1; }
+  100% { transform: rotateX(0); opacity: 1; }
+}
+.flap { animation: flap 520ms var(--ease-out-expo) backwards; transform-origin: 50% 50%; display: inline-block; }
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes scan-x {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+
+/*
+ * Light theme, switched by the sun/moon button in the header (saved per visitor).
+ * Soft on purpose: no pure white, canvas about 25% dimmer than white, ink a softened navy,
+ * so text sits around 12:1 instead of 17:1 and long reading doesn't glare.
+ * The palette names act as roles here, so every component keeps working:
+ *   night = base surface · deep = raised surface · paper = primary ink
+ *   ice = secondary ink and the primary action · haze = muted ink · steel = soft fill
+ * Status colours are darkened so they pass 4.5:1 on the light surfaces.
+ */
+.theme-light {
+  --color-night: #d8e3ee;
+  --color-deep: #e3ebf4;
+  --color-paper: #0e2140;
+  --color-ice: #052659;
+  --color-haze: #3a5d8c;
+  --color-steel: #a7c0db;
+  --color-go: #08603f;
+  --color-signal: #7a4f00;
+  --color-alert: #a3241a;
+  --color-foreground: #0e2140;
+  --color-muted-foreground: #3a5d8c;
+  --color-border: rgb(58 93 140 / 0.25);
+  color-scheme: light;
+}
+.theme-light .stack-band {
+  box-shadow: 0 -16px 40px -24px rgb(5 38 89 / 0.2);
+}
