@@ -40,7 +40,7 @@ export function SiteHeader() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300",
-        scrolled || open ? cn("bg-night/85 backdrop-blur-xl", light ? "shadow-[0_10px_28px_-20px_rgba(5,38,89,0.35)]" : "shadow-[0_12px_32px_-20px_rgba(0,0,0,0.6)]") : "bg-transparent"
+        scrolled || open ? cn(open ? "bg-night" : "bg-night/95 backdrop-blur-xl", light ? "shadow-[0_10px_28px_-20px_rgba(5,38,89,0.35)]" : "shadow-[0_12px_32px_-20px_rgba(0,0,0,0.6)]") : "bg-transparent"
       )}
     >
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-6 px-4 sm:px-8">

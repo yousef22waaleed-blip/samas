@@ -217,7 +217,17 @@ function Severity({ level }: { level: Alert["level"] }) {
 
 function FlowChart({ actual }: { actual: number[] }) {
   const [hover, setHover] = useState<number | null>(null);
-  const W = 720, H = 240, padL = 40, padB = 26, padT = 10;
+  // phones get a taller, narrower drawing so labels stay readable instead of shrinking with the width
+  const [compact, setCompact] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const on = () => setCompact(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  const W = compact ? 420 : 720, H = compact ? 300 : 240, padL = compact ? 46 : 40, padB = compact ? 30 : 26, padT = compact ? 22 : 10;
+  const label = compact ? "text-[17px]" : "text-[12px]";
+  const every = compact ? 3 : 2;
   const max = 2000;
   const bw = (W - padL) / HOURS.length;
   const y = (v: number) => padT + (H - padB - padT) * (1 - v / max);
@@ -234,7 +244,7 @@ function FlowChart({ actual }: { actual: number[] }) {
         {[0, 500, 1000, 1500, 2000].map((g) => (
           <g key={g}>
             <line x1={padL} x2={W} y1={y(g)} y2={y(g)} className="stroke-haze" strokeOpacity={g ? 0.18 : 0.4} />
-            <text x={padL - 8} y={y(g) + 4} textAnchor="end" className="fill-haze text-[12px] tabular">{g ? `${g / 1000}k` : "0"}</text>
+            <text x={padL - 8} y={y(g) + 4} textAnchor="end" className={cn("fill-haze tabular", label)}>{g ? `${g / 1000}k` : "0"}</text>
           </g>
         ))}
         {HOURS.map((h, i) => {
@@ -245,14 +255,14 @@ function FlowChart({ actual }: { actual: number[] }) {
             <g key={h}>
               {v > 0 && (
                 <path
-                  d={`M${x},${H - padB} V${top + 4} q0,-4 4,-4 h${bw - 14} q4,0 4,4 V${H - padB} Z`}
+                  d={`M${x},${H - padB} V${top + 4} q0,-4 4,-4 h${Math.max(2, bw - 14)} q4,0 4,4 V${H - padB} Z`}
                   className={cn("transition-opacity", i === nowIdx ? "fill-ice" : "fill-haze", hover !== null && hover !== i ? "opacity-50" : "")}
                 />
               )}
               {i === nowIdx && v > 0 && (
-                <text x={padL + bw * i + bw / 2} y={top - 8} textAnchor="middle" className="fill-paper text-[12px] font-semibold">Now</text>
+                <text x={padL + bw * i + bw / 2} y={top - 8} textAnchor="middle" className={cn("fill-paper font-semibold", label)}>Now</text>
               )}
-              {i % 2 === 0 && <text x={padL + bw * i + bw / 2} y={H - 8} textAnchor="middle" className="fill-haze text-[12px] tabular">{String(h).padStart(2, "0")}</text>}
+              {i % every === 0 && <text x={padL + bw * i + bw / 2} y={H - 8} textAnchor="middle" className={cn("fill-haze tabular", label)}>{String(h).padStart(2, "0")}</text>}
               <rect x={padL + bw * i} y={padT} width={bw} height={H - padB - padT} fill="transparent" onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} />
             </g>
           );

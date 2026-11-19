@@ -57,8 +57,8 @@ export default function JourneyPage() {
       </section>
 
       <div id="security" className="stack-band bg-deep" ref={panel}>
-        <div className="mx-auto grid max-w-[1400px] gap-8 px-4 pt-14 pb-32 sm:px-8 lg:grid-cols-[300px_1fr] lg:gap-12">
-          <nav aria-label="Checkpoints" className="lg:sticky lg:top-24 lg:self-start">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-[minmax(0,1fr)] gap-8 px-4 pt-14 pb-32 sm:px-8 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-12">
+          <nav aria-label="Checkpoints" className="min-w-0 lg:sticky lg:top-24 lg:self-start">
             <ol className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:gap-1 lg:overflow-visible">
               {JOURNEY.map((s, i) => (
                 <li key={s.id} className="shrink-0">
