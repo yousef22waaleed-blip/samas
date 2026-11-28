@@ -2,12 +2,31 @@
   "name": "smart-airport",
   "private": true,
   "version": "1.0.0",
+  "description": "AI-Driven Smart Airport Management and Automation System — Graduation Project (2026–2027)",
+  "license": "MIT",
+  "homepage": "https://yousef22waaleed-blip.github.io/samas/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yousef22waaleed-blip/samas.git"
+  },
+  "keywords": [
+    "smart-airport",
+    "airport-automation",
+    "face-recognition",
+    "tensorflow-js",
+    "react",
+    "typescript",
+    "vite",
+    "tailwindcss",
+    "graduation-project"
+  ],
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "start": "vite --open",
+    "dev": "vite --open",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview --open"
   },
   "dependencies": {
     "@vladmandic/face-api": "^1.7.15",

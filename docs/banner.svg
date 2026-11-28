@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="SAMAS — AI-Driven Smart Airport Management and Automation System">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#021024"/>
+      <stop offset="52%" stop-color="#052659"/>
+      <stop offset="100%" stop-color="#0a336e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#5483B3" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#052659" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#021024" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="route" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3F6FA8" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#86AEDB" stop-opacity="0.55"/>
+      <stop offset="75%" stop-color="#C1E8FF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#C1E8FF" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#86AEDB" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect width="1200" height="340" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect width="1200" height="340" fill="url(#bg)"/>
+    <rect width="1200" height="340" fill="url(#grid)"/>
+    <rect width="1200" height="340" fill="url(#glow)"/>
+
+    <!-- Subtle radar arcs on right -->
+    <g fill="none" stroke="#86AEDB" stroke-opacity="0.14" stroke-width="1.2">
+      <circle cx="1020" cy="170" r="85"/>
+      <circle cx="1020" cy="170" r="145"/>
+      <circle cx="1020" cy="170" r="210"/>
+    </g>
+
+    <!-- Subtle flight trajectory arc -->
+    <path d="M 60 285 Q 580 185 1140 85" fill="none" stroke="url(#route)" stroke-width="2" stroke-dasharray="6 6"/>
+
+    <!-- Checkpoint dots along arc -->
+    <g>
+      <circle cx="240" cy="242" r="4" fill="#86AEDB" fill-opacity="0.6"/>
+      <circle cx="445" cy="204" r="4" fill="#86AEDB" fill-opacity="0.7"/>
+      <circle cx="655" cy="167" r="4" fill="#C1E8FF" fill-opacity="0.8"/>
+      <circle cx="860" cy="133" r="4" fill="#C1E8FF" fill-opacity="0.9"/>
+      <circle cx="1020" cy="106" r="5.5" fill="#7EE0B5"/>
+    </g>
+
+    <!-- Brand Mark -->
+    <g transform="translate(88, 72)">
+      <rect width="64" height="64" rx="18" fill="#C1E8FF"/>
+      <path d="M14 37 50 22l-9 21-8-6.4-6.6 6.4-1.2-9.2z" fill="#021024"/>
+    </g>
+
+    <!-- Wordmark & Subtitle -->
+    <text x="174" y="114" fill="#EAF6FF" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.5">SAMAS</text>
+    <text x="176" y="142" fill="#86AEDB" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" letter-spacing="2.4">AI-DRIVEN SMART AIRPORT MANAGEMENT &amp; AUTOMATION SYSTEM</text>
+
+    <!-- Tagline -->
+    <text x="88" y="198" fill="#C1E8FF" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">The airport that runs itself — five automated checkpoints, zero counters.</text>
+
+    <!-- Feature pills -->
+    <g transform="translate(88, 234)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">
+      <rect x="0" y="0" width="212" height="36" rx="18" fill="#021024" fill-opacity="0.65" stroke="#7EE0B5" stroke-opacity="0.45"/>
+      <circle cx="22" cy="18" r="4.5" fill="#7EE0B5"/>
+      <text x="115" y="22.5" text-anchor="middle" fill="#EAF6FF">CURB-TO-GATE &lt; 5 MIN</text>
+
+      <rect x="226" y="0" width="206" height="36" rx="18" fill="#021024" fill-opacity="0.65" stroke="#C1E8FF" stroke-opacity="0.32"/>
+      <text x="329" y="22.5" text-anchor="middle" fill="#C1E8FF">ON-DEVICE BIOMETRICS</text>
+
+      <rect x="446" y="0" width="186" height="36" rx="18" fill="#021024" fill-opacity="0.65" stroke="#C1E8FF" stroke-opacity="0.32"/>
+      <text x="539" y="22.5" text-anchor="middle" fill="#C1E8FF">LIVE CONTROL ROOM</text>
+
+      <rect x="646" y="0" width="182" height="36" rx="18" fill="#021024" fill-opacity="0.65" stroke="#C1E8FF" stroke-opacity="0.32"/>
+      <text x="737" y="22.5" text-anchor="middle" fill="#C1E8FF">EN / AR ASSISTANT</text>
+    </g>
+
+    <!-- Outer border -->
+    <rect x="1" y="1" width="1198" height="338" rx="21" fill="none" stroke="#86AEDB" stroke-opacity="0.24" stroke-width="1.5"/>
+  </g>
+</svg>

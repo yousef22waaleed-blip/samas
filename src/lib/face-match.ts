@@ -10,7 +10,7 @@ type FaceApi = typeof import("@vladmandic/face-api");
 
 /** Below this distance two faces are the same person. 0.6 is the library's usual value; passport photos are stricter. */
 export const THRESHOLD = 0.55;
-const MODELS = "/models";
+const MODELS = `${import.meta.env.BASE_URL}models`;
 
 let loading: Promise<FaceApi> | null = null;
 
